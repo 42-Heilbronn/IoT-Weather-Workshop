@@ -109,6 +109,17 @@ void WeatherRadio::processPackets()
         return;
     }
     LOG("WEATHER-RADIO", "Packet read type: %i", packet->hdr.type);
+
+    // Validate packet type before processing
+    if (packet->hdr.type != WPACKET_TYPE_JOIN &&
+        packet->hdr.type != WPACKET_TYPE_WDATA &&
+        packet->hdr.type != WPACKET_TYPE_ACCEPT &&
+        packet->hdr.type != WPACKET_TYPE_POSITION)
+    {
+        LOG("WEATHER-RADIO", "Received invalid packet type (%i) - rejecting!", packet->hdr.type);
+        return;
+    }
+
     switch (packet->hdr.type)
     {
     case WPACKET_TYPE_JOIN:
@@ -118,7 +129,7 @@ void WeatherRadio::processPackets()
         this->handleData(packet);
         break;
     default:
-        LOG("WEATHER-RADIO", "Recieved unknown packet type (%i)!", packet->hdr.type);
+        LOG("WEATHER-RADIO", "Received packet type (%i) not handled in hub mode", packet->hdr.type);
         break;
     }
 }
