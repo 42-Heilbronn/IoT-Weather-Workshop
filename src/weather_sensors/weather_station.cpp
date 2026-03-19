@@ -19,7 +19,7 @@ void WeatherStation::update()
     uint32_t now = millis();
 
     gps.update();
-    if (lastUpdate - now < 1000)
+    if (now - lastUpdate < 1000)
         return;
     shtSensor.read();
     lastUpdate = now;
